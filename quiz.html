@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quiz Game — SkillCraft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="quiz.css"/>
+</head>
+<body>
+
+  <div class="bg-glow"></div>
+  <div class="grid-overlay"></div>
+
+  <div class="app">
+
+    <!-- ══════════ SCREEN 1: START ══════════ -->
+    <div class="screen active" id="screenStart">
+      <div class="start-card">
+        <div class="logo">Skill<span>Craft</span></div>
+        <h1 class="start-title">Quiz<br/><span class="accent-word">Challenge</span></h1>
+        <p class="start-sub">Test your knowledge across Web Dev, JavaScript, and Computer Science. 10 questions · 3 types · Timed.</p>
+
+        <div class="meta-row">
+          <div class="meta-item"><span class="meta-num">10</span><span class="meta-label">Questions</span></div>
+          <div class="meta-item"><span class="meta-num">3</span><span class="meta-label">Types</span></div>
+          <div class="meta-item"><span class="meta-num">20s</span><span class="meta-label">Per Q</span></div>
+        </div>
+
+        <div class="type-pills">
+          <span class="pill pill-single">Single Choice</span>
+          <span class="pill pill-multi">Multi Select</span>
+          <span class="pill pill-fill">Fill in Blank</span>
+        </div>
+
+        <button class="btn-start" id="btnStart">Start Quiz →</button>
+      </div>
+    </div>
+
+    <!-- ══════════ SCREEN 2: QUESTION ══════════ -->
+    <div class="screen" id="screenQuestion">
+      <!-- Top bar -->
+      <div class="quiz-topbar">
+        <div class="logo-sm">Skill<span>Craft</span></div>
+        <div class="progress-wrap">
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          <span class="progress-label" id="progressLabel">1 / 10</span>
+        </div>
+        <div class="score-live">Score: <span id="liveScore">0</span></div>
+      </div>
+
+      <!-- Timer -->
+      <div class="timer-row">
+        <div class="timer-ring">
+          <svg viewBox="0 0 60 60">
+            <circle class="timer-track" cx="30" cy="30" r="26"/>
+            <circle class="timer-arc"   cx="30" cy="30" r="26" id="timerArc"/>
+          </svg>
+          <span class="timer-num" id="timerNum">20</span>
+        </div>
+        <div class="q-type-badge" id="qTypeBadge">Single Choice</div>
+      </div>
+
+      <!-- Question card -->
+      <div class="q-card" id="qCard">
+        <p class="q-num" id="qNum">Q1</p>
+        <h2 class="q-text" id="qText">Question goes here</h2>
+
+        <!-- Single / Multi choice options -->
+        <div class="options-grid" id="optionsGrid"></div>
+
+        <!-- Fill in blank input -->
+        <div class="fill-wrap hidden" id="fillWrap">
+          <input type="text" class="fill-input" id="fillInput" placeholder="Type your answer…" autocomplete="off" spellcheck="false"/>
+        </div>
+
+        <!-- Feedback -->
+        <div class="feedback hidden" id="feedback">
+          <span class="feedback-icon" id="feedbackIcon">✓</span>
+          <span class="feedback-text" id="feedbackText">Correct!</span>
+          <span class="feedback-explain" id="feedbackExplain"></span>
+        </div>
+      </div>
+
+      <!-- Next button -->
+      <button class="btn-next hidden" id="btnNext">Next Question →</button>
+    </div>
+
+    <!-- ══════════ SCREEN 3: RESULTS ══════════ -->
+    <div class="screen" id="screenResult">
+      <div class="result-card">
+        <div class="logo">Skill<span>Craft</span></div>
+        <div class="result-ring">
+          <svg viewBox="0 0 160 160">
+            <circle class="res-track" cx="80" cy="80" r="68"/>
+            <circle class="res-arc"   cx="80" cy="80" r="68" id="resultArc"/>
+          </svg>
+          <div class="result-score-inner">
+            <span class="result-score-num" id="resultScoreNum">0</span>
+            <span class="result-score-of" id="resultScoreOf">/ 10</span>
+          </div>
+        </div>
+
+        <h2 class="result-title" id="resultTitle">Great Job!</h2>
+        <p  class="result-sub"   id="resultSub">You answered 7 out of 10 correctly.</p>
+
+        <!-- Breakdown -->
+        <div class="breakdown" id="breakdown"></div>
+
+        <div class="result-actions">
+          <button class="btn-restart" id="btnRestart">Play Again</button>
+          <button class="btn-review"  id="btnReview">Review Answers</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ SCREEN 4: REVIEW ══════════ -->
+    <div class="screen" id="screenReview">
+      <div class="review-wrap">
+        <div class="review-header">
+          <h2 class="review-title">Answer Review</h2>
+          <button class="btn-back" id="btnBack">← Back</button>
+        </div>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </div>
+
+  </div><!-- /app -->
+
+  <script src="quiz.js"></script>
+</body>
+</html>
